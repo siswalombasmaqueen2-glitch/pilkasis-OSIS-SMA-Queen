@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login Pemilih - Pilkasis 2025</title>
+  <style>
+    body { font-family: 'Poppins', sans-serif; background: linear-gradient(180deg, #ff0000 50%, #ffffff 50%); display:flex; justify-content:center; align-items:center; height:100vh; margin:0; }
+    .login-container { background: rgba(255,255,255,0.3); padding: 40px; border-radius:20px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); text-align:center; width:350px; }
+    h1 { color:#000; margin-bottom:20px; }
+    input { width:90%; padding:12px; margin:10px 0; border:none; border-radius:10px; font-size:1em; }
+    button { background:#005bea; color:white; border:none; border-radius:25px; padding:12px 30px; font-weight:bold; cursor:pointer; transition:.3s; }
+    button:hover { background:#003f91; transform:scale(1.03); }
+    .error { color:red; font-weight:bold; display:none; margin-top:10px; }
+    .buat-akun { margin-top:20px; font-size:.95em; }
+    .buat-akun button { background:#00b050; margin-top:8px; }
+    .buat-akun button:hover { background:#007a3d; }
+    .info { color: #222; font-size:0.9em; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h1>Login Pemilih</h1>
+    <form id="formLogin">
+      <input type="text" id="nama" placeholder="Nama" required><br>
+      <input type="password" id="password" placeholder="Password" required><br>
+      <button type="submit">Log In</button>
+      <div id="pesanError" class="error">⚠️ Anda tidak bisa login. Nama atau password salah, atau belum mendapat izin.</div>
+    </form>
+
+    <div class="buat-akun">
+      <p>Apakah Anda belum punya akun?</p>
+      <button id="btnBuatAkun">Buat Akun</button>
+      <p class="info">Catatan: akun baru harus disetujui oleh admin sebelum dapat masuk.</p>
+    </div>
+  </div>
+
+  <script>
+    // --- Inisialisasi data contoh bila belum ada ---
+    if (!localStorage.getItem('akunPilkas')) {
+      const akunContoh = [
+        { nama: "userdemo", password: "12345", approved: true }, // contoh ter-approve
+        { nama: "userbaru", password: "11111", approved: false } // contoh belum di-approve
+      ];
+      localStorage.setItem('akunPilkas', JSON.stringify(akunContoh));
+    }
+    if (!localStorage.getItem('loginLogs')) {
+      localStorage.setItem('loginLogs', JSON.stringify([]));
+    }
+
+    const formLogin = document.getElementById("formLogin");
+    const pesanError = document.getElementById("pesanError");
+    const btnBuatAkun = document.getElementById("btnBuatAkun");
+
+    function tambahLog(nama, sukses, pesan) {
+      const logs = JSON.parse(localStorage.getItem('loginLogs')) || [];
+      logs.unshift({
+        waktu: new Date().toISOString(),
+        nama,
+        sukses,
+        pesan
+      });
+      // simpan hanya 200 entri terakhir untuk mencegah localStorage membengkak
+      localStorage.setItem('loginLogs', JSON.stringify(logs.slice(0,200)));
+    }
+
+    formLogin.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nama = document.getElementById("nama").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      let daftarAkun = JSON.parse(localStorage.getItem("akunPilkas")) || [];
+
+      const cocok = daftarAkun.find(akun => akun.nama === nama && akun.password === password);
+
+      if (cocok) {
+        if (cocok.approved) {
+          pesanError.style.display = "none";
+          // tandai sebagai current user (sesi sederhana)
+          localStorage.setItem('currentUser', JSON.stringify({ nama, loginAt: new Date().toISOString() }));
+          tambahLog(nama, true, "Login berhasil");
+          alert("Login berhasil! Selamat datang " + nama);
+          // Arahkan ke halaman user (bisa diganti sesuai proyekmu)
+          window.location.href = "page user.html";
+        } else {
+          pesanError.style.display = "block";
+          pesanError.textContent = "⚠️ Akun belum disetujui oleh admin. Silakan tunggu persetujuan.";
+          tambahLog(nama, false, "Akun belum approved");
+        }
+      } else {
+        pesanError.style.display = "block";
+        pesanError.textContent = "⚠️ Nama atau password salah.";
+        tambahLog(nama, false, "Nama/password salah");
+      }
+    });
+
+    btnBuatAkun.addEventListener("click", () => {
+      // Buat alur pembuatan akun sederhana (modal prompt). Kamu bisa arahkan ke formulir terpisah jika mau.
+      const nama = prompt("Masukkan nama akun baru (unik):");
+      if (!nama) return alert("Batal membuat akun.");
+      const password = prompt("Masukkan password:");
+      if (!password) return alert("Batal membuat akun.");
+
+      let daftarAkun = JSON.parse(localStorage.getItem("akunPilkas")) || [];
+      if (daftarAkun.find(a => a.nama === nama)) {
+        return alert("Nama sudah digunakan. Pilih nama lain.");
+      }
+
+      daftarAkun.push({ nama, password, approved: false });
+      localStorage.setItem("akunPilkas", JSON.stringify(daftarAkun));
+      alert("Akun dibuat. Mohon tunggu persetujuan admin sebelum login.");
+      tambahLog(nama, false, "Akun dibuat (menunggu approval)");
+    });
+  </script>
+</body>
+</html>

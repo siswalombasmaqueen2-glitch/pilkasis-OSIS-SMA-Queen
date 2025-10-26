@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rekap Data Pemilih</title>
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #ffffff, #ff0000);
+  color: #222;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+table {
+  width: 90%;
+  margin: 20px auto;
+  border-collapse: collapse;
+}
+th, td {
+  border: 1px solid #aaa;
+  padding: 10px;
+}
+th {
+  background: #ffcccc;
+}
+</style>
+</head>
+<body>
+<h1>📊 Rekap Data Pemilih</h1>
+<table id="rekapTable">
+  <thead>
+    <tr>
+      <th>No</th>
+      <th>Nama</th>
+      <th>Kelas</th>
+      <th>NIS</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+<script>
+const tbody = document.querySelector("#rekapTable tbody");
+const data = JSON.parse(localStorage.getItem("rekapData")) || [];
+if (data.length === 0) {
+  tbody.innerHTML = "<tr><td colspan='4'>Tidak ada data</td></tr>";
+} else {
+  data.forEach((d, i) => {
+    tbody.innerHTML += `<tr>
+      <td>${i + 1}</td>
+      <td>${d.nama}</td>
+      <td>${d.kelas}</td>
+      <td>${d.nis}</td>
+    </tr>`;
+  });
+}
+</script>
+</body>
+</html>

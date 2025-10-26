@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilkasis 2025 - SMA Queen Al Falah</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: white;
+      text-align: center;
+      background: linear-gradient(180deg, #ff0000 50%, #ffffff 50%);
+      background-size: 100% 200%;
+      animation: berkibar 6s infinite linear;
+    }
+
+    @keyframes berkibar {
+      0% { background-position: 0 0; }
+      50% { background-position: 0 100%; }
+      100% { background-position: 0 0; }
+    }
+
+    header {
+      padding: 40px 20px 20px;
+    }
+
+    /* 🔹 Bagian logo utama dan dua gambar samping */
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .logo-container img {
+      background-color: white;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      object-fit: cover;
+    }
+
+    .logo-samping {
+      width: 80px;
+      height: 80px;
+      padding: 5px;
+    }
+
+    .logo-utama {
+      width: 120px;
+      height: 120px;
+      padding: 10px;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: navy;
+    }
+
+    header p {
+      font-size: 1.1em;
+      margin-bottom: 30px;
+      color: black;
+      font-weight: 500;
+    }
+
+    .tanggal {
+      background: rgba(255, 255, 255, 0.4);
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: bold;
+      margin-bottom: 50px;
+      color: black;
+    }
+
+    .tombol-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-bottom: 60px;
+    }
+
+    .tombol {
+      background-color: white;
+      color: #005bea;
+      width: 150px;
+      height: 150px;
+      border: none;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .tombol:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .ikon {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 10px;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+
+    .tombol:hover .ikon {
+      transform: scale(1.1);
+    }
+
+    footer {
+      background-color: rgba(255, 255, 255, 0.4);
+      padding: 15px 0;
+      font-size: 0.9em;
+      color: black;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- 🔹 Tiga logo sejajar -->
+    <div class="logo-container">
+      <img src="foto-kiri.png" alt="Foto Kiri" class="logo-samping" />
+      <img src="logo-queen-alfalah.png" alt="Logo SMA Queen Al Falah" class="logo-utama" />
+      <img src="foto-kanan.png" alt="Foto Kanan" class="logo-samping" />
+    </div>
+
+    <h1>Selamat Datang di Pilkasis 2025</h1>
+    <p>Website resmi Pemilihan Ketua dan Wakil Ketua OSIS SMA Queen Al Falah Tahun 2025.<br>
+      Mari gunakan hak pilihmu untuk menentukan pemimpin terbaik!</p>
+  </header>
+
+  <div class="tanggal">
+    📅 Tanggal Pemilihan: <strong>23 Oktober 2025</strong>
+  </div>
+
+  <div class="tombol-container">
+    <!-- Tombol Voting -->
+    <button class="tombol" id="btnVoting">
+      <img class="ikon" src="ikon-voting.png" alt="Voting" />
+      <div>Voting Pilihanmu</div>
+    </button>
+
+    <!-- Profil Ketua -->
+    <button class="tombol" id="btnProfilKetua">
+      <img class="ikon" src="ikon-ketua.png" alt="Profil Ketua" />
+      <div>Profil Ketua OSIS</div>
+    </button>
+
+    <!-- Profil Wakil -->
+    <button class="tombol" id="btnProfilWakil">
+      <img class="ikon" src="ikon-wakil.png" alt="Profil Wakil" />
+      <div>Profil Wakil OSIS</div>
+    </button>
+
+    <!-- Rekap -->
+    <button class="tombol" id="btnRekap">
+      <img class="ikon" src="ikon-rekap.png" alt="Rekap Pemilih" />
+      <div>Rekap Pemilih</div>
+    </button>
+  </div>
+
+  <footer>
+    &copy; 2025 SMA Queen Al Falah | Pemilihan OSIS 2025
+  </footer>
+
+  <script>
+    const btnVoting = document.getElementById("btnVoting");
+    const btnProfilKetua = document.getElementById("btnProfilKetua");
+    const btnProfilWakil = document.getElementById("btnProfilWakil");
+    const btnRekap = document.getElementById("btnRekap");
+
+    // Klik tombol Voting langsung masuk ke halaman voting
+    btnVoting.addEventListener("click", function() {
+      window.location.href = "voting.html";
+    });
+
+    // Klik tombol Profil Ketua
+    btnProfilKetua.addEventListener("click", function() {
+      window.location.href = "profil-ketua.html";
+    });
+
+    // Klik tombol Profil Wakil
+    btnProfilWakil.addEventListener("click", function() {
+      window.location.href = "profil-wakil.html";
+    });
+
+    // Klik tombol Rekap
+    btnRekap.addEventListener("click", function() {
+      window.location.href = "rekap.html";
+    });
+  </script>
+</body>
+</html>

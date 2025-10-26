@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Wakil Ketua OSIS - Pilkasis 2025</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      color: black;
+      background: linear-gradient(180deg, #ff0000 50%, #ffffff 50%);
+      background-size: 100% 200%;
+      animation: berkibar 6s infinite linear;
+    }
+
+    @keyframes berkibar {
+      0% { background-position: 0 0; }
+      50% { background-position: 0 100%; }
+      100% { background-position: 0 0; }
+    }
+
+    header {
+      background: rgba(255,255,255,0.4);
+      padding: 20px;
+      border-bottom: 2px solid rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      color: navy;
+      font-size: 2em;
+      margin: 0;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 40px 20px;
+    }
+
+    .kartu {
+      background: white;
+      border-radius: 20px;
+      width: 280px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .kartu:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+    }
+
+    .kartu img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+    }
+
+    .info {
+      padding: 20px;
+    }
+
+    .info h2 {
+      color: #005bea;
+      margin-bottom: 5px;
+    }
+
+    .info p {
+      font-size: 0.95em;
+      color: #333;
+    }
+
+    footer {
+      background: rgba(255,255,255,0.4);
+      padding: 15px 0;
+      font-size: 0.9em;
+      color: black;
+      font-weight: 500;
+    }
+
+    .tombol-kembali {
+      background: #005bea;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 12px 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-bottom: 30px;
+    }
+
+    .tombol-kembali:hover {
+      background: navy;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Profil Calon Wakil Ketua OSIS 2025</h1>
+    <p>SMA Queen Al Falah</p>
+  </header>
+
+  <div class="container">
+    <!-- Wakil 1 -->
+    <div class="kartu">
+      <img src="wakil1.jpg" alt="Wakil 1">
+      <div class="info">
+        <h2>Rani Putri</h2>
+        <p><strong>Kelas:</strong> XI IPA 2</p>
+        <p><strong>Visi:</strong> Mendukung program ketua dengan semangat kolaboratif dan inovatif.</p>
+        <p><strong>Misi:</strong> Menghidupkan semangat gotong royong dan menjaga solidaritas antar siswa.</p>
+      </div>
+    </div>
+
+    <!-- Wakil 2 -->
+    <div class="kartu">
+      <img src="wakil2.jpg" alt="Wakil 2">
+      <div class="info">
+        <h2>Dimas Ramadhan</h2>
+        <p><strong>Kelas:</strong> XI IPS 1</p>
+        <p><strong>Visi:</strong> Membangun OSIS yang aktif, kreatif, dan tanggap terhadap aspirasi siswa.</p>
+        <p><strong>Misi:</strong> Mengembangkan kegiatan ekstrakurikuler dan menjaga komunikasi antar kelas.</p>
+      </div>
+    </div>
+
+    <!-- Wakil 3 -->
+    <div class="kartu">
+      <img src="wakil3.jpg" alt="Wakil 3">
+      <div class="info">
+        <h2>Nadia Salsabila</h2>
+        <p><strong>Kelas:</strong> XI IPA 3</p>
+        <p><strong>Visi:</strong> Menjadi wakil ketua yang mendukung kepemimpinan yang adil dan terbuka.</p>
+        <p><strong>Misi:</strong> Menumbuhkan keaktifan siswa melalui program motivasi dan kegiatan sosial.</p>
+      </div>
+    </div>
+  </div>
+
+  <button class="tombol-kembali" onclick="window.location.href='page user.html'">⬅ Kembali ke Halaman Utama</button>
+
+  <footer>
+    &copy; 2025 SMA Queen Al Falah | Pilkasis 2025
+  </footer>
+</body>
+</html>
