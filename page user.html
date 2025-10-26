@@ -26,7 +26,6 @@
       padding: 40px 20px 20px;
     }
 
-    /* 🔹 Bagian logo utama dan dua gambar samping */
     .logo-container {
       display: flex;
       justify-content: center;
@@ -134,7 +133,6 @@
 </head>
 <body>
   <header>
-    <!-- 🔹 Tiga logo sejajar -->
     <div class="logo-container">
       <img src="foto-kiri.png" alt="Foto Kiri" class="logo-samping" />
       <img src="logo-queen-alfalah.png" alt="Logo SMA Queen Al Falah" class="logo-utama" />
@@ -186,24 +184,54 @@
     const btnProfilWakil = document.getElementById("btnProfilWakil");
     const btnRekap = document.getElementById("btnRekap");
 
-    // Klik tombol Voting langsung masuk ke halaman voting
-    btnVoting.addEventListener("click", function() {
-      window.location.href = "voting.html";
-    });
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
-    // Klik tombol Profil Ketua
+    if (currentUser) {
+      const semuaData = JSON.parse(localStorage.getItem("dataSuara")) || [];
+      const sudahMemilih = semuaData.some(d => d.nama === currentUser.nama);
+
+      if (sudahMemilih) {
+        // Hapus tombol Voting
+        btnVoting.style.display = "none";
+
+        // Tambahkan pesan
+        const pesan = document.createElement("div");
+        pesan.style.marginTop = "20px";
+        pesan.style.fontWeight = "bold";
+        pesan.style.color = "red";
+        pesan.textContent = "Kamu sudah memilih, tidak bisa memilih lagi.";
+        btnVoting.parentElement.insertBefore(pesan, btnVoting);
+
+        // Tambahkan tombol Kembali
+        const tombolKembali = document.createElement("button");
+        tombolKembali.textContent = "Kembali ke Halaman Utama";
+        tombolKembali.className = "tombol";
+        tombolKembali.style.marginTop = "15px";
+        tombolKembali.addEventListener("click", function() {
+          window.location.href = "index.html"; // halaman utama
+        });
+        btnVoting.parentElement.insertBefore(tombolKembali, btnVoting.nextSibling);
+      }
+    }
+
+    // Tombol Profil Ketua
     btnProfilKetua.addEventListener("click", function() {
       window.location.href = "profil-ketua.html";
     });
 
-    // Klik tombol Profil Wakil
+    // Tombol Profil Wakil
     btnProfilWakil.addEventListener("click", function() {
       window.location.href = "profil-wakil.html";
     });
 
-    // Klik tombol Rekap
+    // Tombol Rekap
     btnRekap.addEventListener("click", function() {
       window.location.href = "rekap.html";
+    });
+
+    // Tombol Voting jika user belum memilih
+    btnVoting.addEventListener("click", function() {
+      window.location.href = "voting.html";
     });
   </script>
 </body>

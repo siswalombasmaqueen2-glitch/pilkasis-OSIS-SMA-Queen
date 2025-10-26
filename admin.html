@@ -1,285 +1,201 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Admin - Panel Pemantauan Pilkasis</title>
-  <style>
-    body { font-family: Arial, sans-serif; padding:20px; background:#f4f6fb; }
-    .card { background:white; border-radius:8px; padding:16px; box-shadow:0 2px 8px rgba(0,0,0,0.08); margin-bottom:16px; }
-    h2, h3 { margin-top:0; }
-    table { width:100%; border-collapse:collapse; margin-top:8px; }
-    th, td { text-align:left; padding:8px; border-bottom:1px solid #eee; }
-    button { padding:6px 10px; border-radius:6px; border:none; cursor:pointer; }
-    .btn-approve { background:#28a745; color:white; }
-    .btn-revoke { background:#ffc107; color:black; }
-    .btn-delete { background:#dc3545; color:white; }
-    .btn-small { padding:4px 8px; font-size:0.9em; }
-    .topbar { display:flex; gap:8px; align-items:center; margin-bottom:12px; }
-    .search { padding:8px; border-radius:6px; border:1px solid #ccc; width:220px; }
-    .info { color:#555; font-size:0.9em; }
-    .danger { color:#c00; font-weight:bold; }
-    .controls { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-    .login-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-
-    /* Dropdown */
-    .dropdown {
-      position: relative;
-      display: inline-block;
-    }
-    .dropdown-content {
-      display: none;
-      position: absolute;
-      background-color: white;
-      min-width: 420px;
-      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
-      border-radius: 6px;
-      z-index: 10;
-      padding: 10px;
-      max-height: 350px;
-      overflow-y: auto;
-    }
-    .dropdown-content table {
-      width:100%;
-      font-size:0.9em;
-      border-collapse: collapse;
-    }
-    .dropdown-content th, .dropdown-content td {
-      padding: 6px;
-      border-bottom: 1px solid #ddd;
-    }
-    .dropdown:hover .dropdown-content {
-      display: block;
-    }
-    .btn-dropdown {
-      background:#17a2b8;
-      color:white;
-      border:none;
-      border-radius:6px;
-      padding:8px 10px;
-    }
-
-    /* Tambahan styling hasil voting */
-    .summary-table th { background:#f0f4ff; }
-    .btn-refresh { background:#007bff; color:white; padding:6px 10px; border:none; border-radius:6px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Panel Pemantauan Pilkasis</title>
+<style>
+  body { font-family: Arial, sans-serif; margin:0; background:#f4f6fb; }
+  .sidebar { width:200px; background:#1a202c; color:white; height:100vh; position:fixed; display:flex; flex-direction:column; }
+  .sidebar h2 { text-align:center; padding:20px 0; margin:0; border-bottom:1px solid #333; font-size:18px; }
+  .menu { list-style:none; padding:0; margin:0; flex:1; }
+  .menu li { padding:15px 20px; cursor:pointer; border-bottom:1px solid #333; }
+  .menu li:hover, .menu li.active { background:#2d3748; }
+  .main { margin-left:200px; padding:20px; }
+  .card { background:white; border-radius:8px; padding:16px; box-shadow:0 2px 8px rgba(0,0,0,0.08); margin-bottom:16px; }
+  table { width:100%; border-collapse:collapse; margin-top:8px; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid #eee; }
+  button { padding:6px 10px; border-radius:6px; border:none; cursor:pointer; }
+  .btn-small { padding:4px 8px; font-size:0.9em; }
+  .btn-approve { background:#28a745;color:white; }
+  .btn-revoke { background:#ffc107;color:black; }
+  .btn-delete { background:#dc3545;color:white; }
+  .search { padding:8px;border-radius:6px;border:1px solid #ccc;width:220px;margin-bottom:10px; }
+  canvas { max-width:100%; }
+</style>
 </head>
 <body>
-  <!-- LOGIN -->
-  <div id="loginArea" class="card">
-    <h2>Login Admin</h2>
-    <div class="login-row">
-      <input id="adminPassInput" type="password" placeholder="Masukkan password admin (default: admin123)" style="padding:8px;border-radius:6px;border:1px solid #ccc;">
-      <button id="btnAdminLogin">Masuk</button>
-      <button id="btnInitAdmin" style="background:#007bff;color:white;border:none;padding:6px 8px;border-radius:6px;">Reset Password Default</button>
-    </div>
-    <p class="info">Catatan: pengamanan sederhana berbasis localStorage.</p>
+
+<div class="sidebar">
+  <h2>Admin Panel</h2>
+  <ul class="menu">
+    <li class="active" data-menu="dashboard">Dashboard</li>
+    <li data-menu="akun">Daftar Akun</li>
+    <li data-menu="log">Log Login Terakhir</li>
+  </ul>
+</div>
+
+<div class="main">
+  <!-- Dashboard -->
+  <div id="dashboard" class="card">
+    <h3>📊 Hasil Voting Sementara</h3>
+    <canvas id="chartVoting" height="200"></canvas>
+    <h4 style="margin-top:20px;">Tabel Hasil Voting</h4>
+    <button id="btnRefreshHasil" style="background:#007bff;color:white;">🗑 Hapus Hasil Voting</button>
+    <table id="tableHasil">
+      <thead><tr><th>Calon Ketua</th><th>Jumlah Suara</th><th>Calon Wakil</th><th>Jumlah Suara</th></tr></thead>
+      <tbody></tbody>
+    </table>
   </div>
 
-  <!-- DASHBOARD -->
-  <div id="dashboard" style="display:none;">
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;">
-        <h2>Dashboard Admin</h2>
-        <div class="controls">
-          <input id="filterSearch" class="search" placeholder="Cari nama..." />
-          <div class="dropdown">
-            <button class="btn-dropdown">Client Voting ▼</button>
-            <div id="dropdownContent" class="dropdown-content">
-              <table id="tableSuara">
-                <thead>
-                  <tr>
-                    <th>Nama Pemilih</th>
-                    <th>Ketua Dipilih</th>
-                    <th>Wakil Dipilih</th>
-                    <th>Tanggal</th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-              </table>
-            </div>
-          </div>
-          <button id="btnLogout" style="background:#6c757d;color:white;">Logout Admin</button>
-        </div>
-      </div>
-
-      <h3>Daftar Akun</h3>
-      <table id="tableAkun">
-        <thead><tr><th>Nama</th><th>Approved</th><th>Aksi</th></tr></thead>
-        <tbody></tbody>
-      </table>
-
-      <h3>Tambah Akun Manual</h3>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <input id="newNama" placeholder="Nama" style="padding:8px;border-radius:6px;border:1px solid #ccc;">
-        <input id="newPass" placeholder="Password" style="padding:8px;border-radius:6px;border:1px solid:#ccc;">
-        <button id="btnAddAkun" style="background:#007bff;color:white;">Tambah Akun</button>
-      </div>
-    </div>
-
-    <!-- 📊 HASIL VOTING -->
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3>📊 Hasil Voting Sementara</h3>
-        <button id="btnRefreshHasil" class="btn-refresh">🔄 Refresh Hasil Voting</button>
-      </div>
-      <table id="tableHasil" class="summary-table">
-        <thead>
-          <tr><th>Calon Ketua</th><th>Jumlah Suara</th><th>Calon Wakil</th><th>Jumlah Suara</th></tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </div>
-
-    <!-- LOG -->
-    <div class="card">
-      <h3>Log Login Terakhir</h3>
-      <table id="tableLogs">
-        <thead><tr><th>Waktu (UTC)</th><th>Nama</th><th>Hasil</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <div style="margin-top:8px;">
-        <button id="btnClearLogs" style="background:#dc3545;color:white;">Hapus Semua Log</button>
-      </div>
-    </div>
-
-    <!-- AKSI LAIN -->
-    <div class="card">
-      <h3>Aksi Lain</h3>
-      <button id="btnForceLogout" style="background:#ffc107;">Paksa Logout Pengguna</button>
-      <button id="btnResetAll" style="background:#6f42c1;color:white;">Reset Semua Akun (HATI-HATI)</button>
-      <p class="danger">Reset akan menghapus semua akun, suara, dan log.</p>
+  <!-- Daftar Akun -->
+  <div id="akun" class="card" style="display:none;">
+    <h3>Daftar Akun</h3>
+    <input id="filterSearch" class="search" placeholder="Cari nama...">
+    <table id="tableAkun">
+      <thead><tr><th>Nama</th><th>Password</th><th>Approved</th><th>Aksi</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <h4>Tambah Akun Manual</h4>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <input id="newNama" placeholder="Nama" style="padding:8px;border-radius:6px;border:1px solid #ccc;">
+      <input id="newPass" placeholder="Password" style="padding:8px;border-radius:6px;border:1px solid #ccc;">
+      <button id="btnAddAkun" style="background:#007bff;color:white;">Tambah Akun</button>
     </div>
   </div>
 
-  <script>
-    // --- SETUP ADMIN LOGIN ---
-    if (!localStorage.getItem('adminPass')) localStorage.setItem('adminPass', 'admin123');
-    const adminPassInput = document.getElementById('adminPassInput');
-    const btnAdminLogin = document.getElementById('btnAdminLogin');
-    const dashboard = document.getElementById('dashboard');
-    const loginArea = document.getElementById('loginArea');
+  <!-- Log Login -->
+  <div id="log" class="card" style="display:none;">
+    <h3>Log Login Terakhir</h3>
+    <button id="btnClearLogs" style="background:#dc3545;color:white;">Hapus Semua Log</button>
+    <table id="tableLogs">
+      <thead><tr><th>Waktu</th><th>Nama</th><th>Status Voting</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
 
-    const tableAkunBody = document.querySelector('#tableAkun tbody');
-    const tableLogsBody = document.querySelector('#tableLogs tbody');
-    const tableSuaraBody = document.querySelector('#tableSuara tbody');
-    const tableHasilBody = document.querySelector('#tableHasil tbody');
-    const filterSearch = document.getElementById('filterSearch');
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const menus = document.querySelectorAll('.menu li');
+const sections = { dashboard: document.getElementById('dashboard'), akun: document.getElementById('akun'), log: document.getElementById('log') };
+menus.forEach(li => li.onclick = () => {
+  menus.forEach(m=>m.classList.remove('active'));
+  li.classList.add('active');
+  for(const sec in sections) sections[sec].style.display = (li.dataset.menu === sec) ? 'block' : 'none';
+});
 
-    function loadAkun() { return JSON.parse(localStorage.getItem('akunPilkas')) || []; }
-    function saveAkun(d){ localStorage.setItem('akunPilkas',JSON.stringify(d)); }
-    function loadLogs(){ return JSON.parse(localStorage.getItem('loginLogs')) || []; }
-    function saveLogs(d){ localStorage.setItem('loginLogs',JSON.stringify(d)); }
-    function loadSuara(){ return JSON.parse(localStorage.getItem('dataSuara')) || []; }
+// LocalStorage functions
+function loadAkun(){ return JSON.parse(localStorage.getItem('akunPilkas')) || []; }
+function saveAkun(d){ localStorage.setItem('akunPilkas',JSON.stringify(d)); }
+function loadSuara(){ return JSON.parse(localStorage.getItem('dataSuara')) || []; }
+function saveSuara(d){ localStorage.setItem('dataSuara',JSON.stringify(d)); }
+function loadLogs(){ return JSON.parse(localStorage.getItem('loginLogs')) || []; }
+function saveLogs(d){ localStorage.setItem('loginLogs',JSON.stringify(d)); }
 
-    // === RENDER DATA ===
-    function renderAkun(filter="") {
-      const list = loadAkun();
-      tableAkunBody.innerHTML = "";
-      list.filter(a => a.nama.toLowerCase().includes(filter.toLowerCase())).forEach(a=>{
-        const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${a.nama}</td>
-          <td>${a.approved?'✅ Disetujui':'⏳ Menunggu'}</td>
-          <td>
-            <button class="btn-small ${a.approved?'btn-revoke':'btn-approve'}" data-action="${a.approved?'revoke':'approve'}" data-nama="${a.nama}">
-              ${a.approved?'Batalkan':'Setujui'}
-            </button>
-            <button class="btn-small btn-delete" data-action="delete" data-nama="${a.nama}">Hapus</button>
-          </td>`;
-        tableAkunBody.appendChild(tr);
-      });
-    }
+// --- RENDER FUNCTIONS ---
+const tableAkunBody = document.querySelector('#tableAkun tbody');
+function renderAkun(filter=""){
+  const list=loadAkun();
+  tableAkunBody.innerHTML="";
+  list.filter(a=>a.nama.toLowerCase().includes(filter.toLowerCase())).forEach(a=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${a.nama}</td><td>${a.password||'-'}</td><td>${a.approved?'✅ Disetujui':'⏳ Menunggu'}</td>
+      <td>
+        <button class="btn-small ${a.approved?'btn-revoke':'btn-approve'}" data-action="${a.approved?'revoke':'approve'}" data-nama="${a.nama}">${a.approved?'Batalkan':'Setujui'}</button>
+        <button class="btn-small btn-delete" data-action="delete" data-nama="${a.nama}">Hapus</button>
+      </td>`;
+    tableAkunBody.appendChild(tr);
+  });
+}
 
-    function renderLogs() {
-      const logs = loadLogs();
-      tableLogsBody.innerHTML = "";
-      logs.slice(0,100).forEach(l=>{
-        const tr=document.createElement('tr');
-        const waktu=new Date(l.waktu).toISOString().replace('T',' ').split('.')[0];
-        tr.innerHTML=`<td>${waktu}</td><td>${l.nama}</td><td>${l.sukses?'SUKSES: '+l.pesan:'GAGAL: '+l.pesan}</td>`;
-        tableLogsBody.appendChild(tr);
-      });
-    }
+const tableHasilBody = document.querySelector('#tableHasil tbody');
+function renderHasil(){
+  const data = loadSuara();
+  const hasilKetua={}, hasilWakil={};
+  data.forEach(d=>{
+    if(d.ketua) hasilKetua[d.ketua]=(hasilKetua[d.ketua]||0)+1;
+    if(d.wakil) hasilWakil[d.wakil]=(hasilWakil[d.wakil]||0)+1;
+  });
+  tableHasilBody.innerHTML="";
+  const ketua = Object.entries(hasilKetua);
+  const wakil = Object.entries(hasilWakil);
+  const max = Math.max(ketua.length, wakil.length);
+  for(let i=0;i<max;i++){
+    const k=ketua[i]||["-","0"];
+    const w=wakil[i]||["-","0"];
+    tableHasilBody.innerHTML+=`<tr><td>${k[0]}</td><td>${k[1]}</td><td>${w[0]}</td><td>${w[1]}</td></tr>`;
+  }
+  renderChart(hasilKetua,hasilWakil);
+}
 
-    function renderSuara() {
-      const data = loadSuara();
-      tableSuaraBody.innerHTML="";
-      if(!data.length){ tableSuaraBody.innerHTML=`<tr><td colspan="4">Belum ada data suara.</td></tr>`; return; }
-      data.forEach(d=>{
-        const tgl=d.tanggal?new Date(d.tanggal).toLocaleString('id-ID'):'-';
-        tableSuaraBody.innerHTML+=`<tr><td>${d.pemilih||'-'}</td><td>${d.ketua||'-'}</td><td>${d.wakil||'-'}</td><td>${tgl}</td></tr>`;
-      });
-    }
+// Chart
+let chart;
+function renderChart(hasilKetua,hasilWakil){
+  const labels = Array.from(new Set([...Object.keys(hasilKetua), ...Object.keys(hasilWakil)]));
+  const dataKetua = labels.map(l=>hasilKetua[l]||0);
+  const dataWakil = labels.map(l=>hasilWakil[l]||0);
+  const ctx = document.getElementById('chartVoting').getContext('2d');
+  if(chart) chart.destroy();
+  chart = new Chart(ctx,{type:'bar',data:{
+    labels,
+    datasets:[
+      { label:'Ketua', data:dataKetua, backgroundColor:'#007bff' },
+      { label:'Wakil', data:dataWakil, backgroundColor:'#28a745' }
+    ]
+  },options:{responsive:true,plugins:{legend:{position:'top'}}}});
+}
 
-    // === TABEL HASIL ===
-    function renderHasil() {
-      const data = loadSuara();
-      const hasilKetua={}, hasilWakil={};
-      data.forEach(d=>{
-        if(d.ketua) hasilKetua[d.ketua]=(hasilKetua[d.ketua]||0)+1;
-        if(d.wakil) hasilWakil[d.wakil]=(hasilWakil[d.wakil]||0)+1;
-      });
+// Logs
+const tableLogsBody = document.querySelector('#tableLogs tbody');
+function renderLogs(){
+  const logs = loadLogs();
+  tableLogsBody.innerHTML="";
+  logs.slice(-100).forEach(l=>{
+    const waktu=new Date(l.waktu).toISOString().replace('T',' ').split('.')[0];
+    const status=l.sudahMemilih?"✅ Sudah Memilih":"⏳ Belum Memilih";
+    tableLogsBody.innerHTML+=`<tr><td>${waktu}</td><td>${l.nama||'-'}</td><td>${status}</td></tr>`;
+  });
+}
 
-      const ketua = Object.entries(hasilKetua);
-      const wakil = Object.entries(hasilWakil);
-      const max = Math.max(ketua.length, wakil.length);
-      tableHasilBody.innerHTML = "";
+// --- EVENTS ---
+tableAkunBody.addEventListener('click',ev=>{
+  const btn=ev.target.closest('button'); if(!btn)return;
+  const action=btn.dataset.action,nama=btn.dataset.nama;
+  let daftar=loadAkun(); const idx=daftar.findIndex(a=>a.nama===nama);
+  if(idx===-1) return alert('Akun tidak ditemukan');
+  if(action==='approve') daftar[idx].approved=true;
+  else if(action==='revoke') daftar[idx].approved=false;
+  else if(action==='delete'){ if(confirm('Hapus akun '+nama+'?')) daftar.splice(idx,1); }
+  saveAkun(daftar); renderAkun(document.getElementById('filterSearch').value);
+});
 
-      for(let i=0;i<max;i++){
-        const k=ketua[i]||["-","0"];
-        const w=wakil[i]||["-","0"];
-        tableHasilBody.innerHTML += `<tr><td>${k[0]}</td><td>${k[1]}</td><td>${w[0]}</td><td>${w[1]}</td></tr>`;
-      }
-    }
+document.getElementById('btnAddAkun').onclick=()=>{
+  const nama=document.getElementById('newNama').value.trim();
+  const pass=document.getElementById('newPass').value;
+  if(!nama||!pass) return alert('Isi nama & password.');
+  let daftar=loadAkun();
+  if(daftar.find(a=>a.nama===nama)) return alert('Nama sudah ada.');
+  daftar.push({nama,password:pass,approved:false});
+  saveAkun(daftar);
+  alert('Akun ditambahkan.');
+  renderAkun();
+};
 
-    // === EVENT LOGIN ADMIN ===
-    btnAdminLogin.onclick=()=>{
-      if(adminPassInput.value===localStorage.getItem('adminPass')){
-        localStorage.setItem('adminSession',JSON.stringify({at:new Date().toISOString()}));
-        loginArea.style.display='none'; dashboard.style.display='block';
-        renderAkun(); renderLogs(); renderSuara(); renderHasil();
-      } else alert('Password admin salah.');
-    };
+document.getElementById('btnRefreshHasil').onclick=()=>{
+  if(confirm('Hapus semua hasil voting?')){
+    localStorage.removeItem('dataSuara'); renderHasil(); alert('Hasil voting dihapus.');
+  }
+};
 
-    // === JIKA SUDAH LOGIN ===
-    if(localStorage.getItem('adminSession')){
-      loginArea.style.display='none';
-      dashboard.style.display='block';
-      renderAkun(); renderLogs(); renderSuara(); renderHasil();
-    }
+document.getElementById('btnClearLogs').onclick=()=>{
+  if(confirm('Hapus semua log?')){ localStorage.setItem('loginLogs','[]'); renderLogs(); }
+};
 
-    // === INTERAKSI TOMBOL ===
-    document.getElementById('btnRefreshHasil').onclick=()=>renderHasil();
-    document.getElementById('btnLogout').onclick=()=>{localStorage.removeItem('adminSession');location.reload();};
-    document.getElementById('btnInitAdmin').onclick=()=>{if(confirm('Reset password ke default?')){localStorage.setItem('adminPass','admin123');alert('Password direset.');}};
-    document.getElementById('btnClearLogs').onclick=()=>{if(confirm('Hapus semua log?')){localStorage.setItem('loginLogs','[]');renderLogs();}};
-    document.getElementById('btnForceLogout').onclick=()=>{if(confirm('Paksa logout user?')){localStorage.removeItem('currentUser');alert('User dilogout.');}};
-    document.getElementById('btnResetAll').onclick=()=>{if(confirm('Reset semua data?')){localStorage.clear();location.reload();}};
-    filterSearch.oninput=()=>renderAkun(filterSearch.value);
+document.getElementById('filterSearch').oninput=()=>renderAkun(document.getElementById('filterSearch').value);
 
-    tableAkunBody.onclick=(ev)=>{
-      const btn=ev.target.closest('button');
-      if(!btn)return;
-      const action=btn.dataset.action, nama=btn.dataset.nama;
-      let daftar=loadAkun(), idx=daftar.findIndex(a=>a.nama===nama);
-      if(idx===-1)return alert('Akun tidak ditemukan');
-      if(action==='approve'){daftar[idx].approved=true;}
-      else if(action==='revoke'){daftar[idx].approved=false;}
-      else if(action==='delete'){if(!confirm('Hapus akun '+nama+'?'))return; daftar.splice(idx,1);}
-      saveAkun(daftar); renderAkun(filterSearch.value);
-    };
-
-    document.getElementById('btnAddAkun').onclick=()=>{
-      const nama=document.getElementById('newNama').value.trim();
-      const pass=document.getElementById('newPass').value;
-      if(!nama||!pass)return alert('Isi nama & password.');
-      let daftar=loadAkun();
-      if(daftar.find(a=>a.nama===nama))return alert('Nama sudah ada.');
-      daftar.push({nama,password:pass,approved:false});
-      saveAkun(daftar);
-      alert('Akun ditambahkan.');
-      renderAkun();
-    };
-  </script>
+// --- RENDER AWAL ---
+renderAkun(); renderHasil(); renderLogs();
+</script>
 </body>
 </html>

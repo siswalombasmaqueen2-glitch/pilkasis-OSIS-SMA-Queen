@@ -1,218 +1,217 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Voting Pilihanmu - Pilkasis 2025</title>
-  <style>
-    body {
-      font-family: 'Poppins', sans-serif;
-      margin: 0;
-      padding: 0;
-      color: white;
-      text-align: center;
-      background: linear-gradient(180deg, #ff0000 50%, #ffffff 50%);
-      background-size: 100% 200%;
-      animation: berkibar 6s infinite linear;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Voting Pilihanmu - Pilkasis 2025</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: white;
+    text-align: center;
+    background: linear-gradient(180deg, #ff0000 50%, #ffffff 50%);
+    background-size: 100% 200%;
+    animation: berkibar 6s infinite linear;
+  }
 
-    @keyframes berkibar {
-      0% { background-position: 0 0; }
-      50% { background-position: 0 100%; }
-      100% { background-position: 0 0; }
-    }
+  @keyframes berkibar {
+    0% { background-position: 0 0; }
+    50% { background-position: 0 100%; }
+    100% { background-position: 0 0; }
+  }
 
-    header {
-      padding: 40px 20px 10px;
-    }
+  header {
+    padding: 40px 20px 10px;
+  }
 
-    header img {
-      width: 100px;
-      border-radius: 50%;
-      background: white;
-      padding: 8px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-    }
+  header img {
+    width: 100px;
+    border-radius: 50%;
+    background: white;
+    padding: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
 
-    header h1 {
-      color: navy;
-      margin-top: 10px;
-      font-size: 2em;
-    }
+  header h1 { color: navy; margin-top: 10px; font-size: 2em; }
+  header p { color: black; margin-bottom: 30px; font-weight: 500; }
 
-    header p {
-      color: black;
-      margin-bottom: 30px;
-      font-weight: 500;
-    }
+  .container {
+    background-color: rgba(255, 255, 255, 0.4);
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 700px;
+    margin: 0 auto 50px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
 
-    .container {
-      background-color: rgba(255, 255, 255, 0.4);
-      padding: 25px;
-      border-radius: 20px;
-      max-width: 700px;
-      margin: 0 auto 50px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-    }
+  h2 { color: black; margin-bottom: 15px; }
 
-    h2 {
-      color: black;
-      margin-bottom: 15px;
-    }
+  .foto-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 30px;
+  }
 
-    .foto-container {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 25px;
-      margin-bottom: 30px;
-    }
+  .kandidat {
+    position: relative;
+    background-color: white;
+    color: #005bea;
+    border-radius: 15px;
+    padding: 10px;
+    width: 160px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
 
-    .kandidat {
-      background-color: white;
-      color: #005bea;
-      border-radius: 15px;
-      padding: 10px;
-      width: 160px;
-      cursor: pointer;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
+  .kandidat img {
+    width: 100%;
+    border-radius: 50%;
+    height: 150px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
 
-    .kandidat:hover {
-      transform: scale(1.05);
-      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-    }
+  .kandidat::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    width: calc(100% + 10px);
+    height: calc(100% + 10px);
+    border: 3px solid #005bea;
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+  }
 
-    .kandidat img {
-      width: 100%;
-      border-radius: 10px;
-      height: 150px;
-      object-fit: cover;
-    }
+  .kandidat.selected::after { opacity: 1; transform: scale(1); }
+  .kandidat:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
 
-    .pilih {
-      background-color: white;
-      color: #005bea;
-      border: none;
-      border-radius: 20px;
-      padding: 12px 25px;
-      margin-top: 20px;
-      font-size: 1em;
-      font-weight: bold;
-      cursor: pointer;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
+  .button {
+    background-color: white;
+    color: #005bea;
+    border: none;
+    border-radius: 20px;
+    padding: 12px 25px;
+    margin-top: 20px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-right: 10px;
+  }
 
-    .pilih:hover {
-      background-color: #005bea;
-      color: white;
-      transform: scale(1.05);
-    }
+  .button:hover { background-color: #005bea; color: white; transform: scale(1.05); }
 
-    footer {
-      background-color: rgba(255, 255, 255, 0.4);
-      padding: 15px 0;
-      font-size: 0.9em;
-      color: black;
-      font-weight: 500;
-    }
-  </style>
+  footer {
+    background-color: rgba(255, 255, 255, 0.4);
+    padding: 15px 0;
+    font-size: 0.9em;
+    color: black;
+    font-weight: 500;
+  }
+</style>
 </head>
 <body>
-  <header>
-    <img src="logo-queen-alfalah.png" alt="Logo SMA Queen Al Falah" />
-    <h1>Voting Pilihanmu</h1>
-    <p>Pilih Ketua dan Wakil Ketua OSIS SMA Queen Al Falah 2025</p>
-  </header>
+<header>
+  <img src="logo-queen-alfalah.png" alt="Logo SMA Queen Al Falah" />
+  <h1>Voting Pilihanmu</h1>
+  <p id="pesan-header">Pilih Ketua dan Wakil Ketua OSIS SMA Queen Al Falah 2025</p>
+</header>
 
-  <div class="container">
-    <h2>Calon Ketua OSIS:</h2>
-    <div class="foto-container">
-      <div class="kandidat" onclick="pilihKetua(1)">
-        <img src="ketua1.jpg" alt="Ketua 1" />
-        <p>Ketua 1</p>
-      </div>
-      <div class="kandidat" onclick="pilihKetua(2)">
-        <img src="ketua2.jpg" alt="Ketua 2" />
-        <p>Ketua 2</p>
-      </div>
-      <div class="kandidat" onclick="pilihKetua(3)">
-        <img src="ketua3.jpg" alt="Ketua 3" />
-        <p>Ketua 3</p>
-      </div>
+<div class="container" id="voting-container">
+  <h2>Calon Ketua OSIS:</h2>
+  <div class="foto-container" id="ketua-container">
+    <div class="kandidat" onclick="pilihKetua(1)">
+      <img src="ketua1.jpg" alt="Ketua 1" />
+      <p>Ketua 1</p>
     </div>
-
-    <h2>Calon Wakil Ketua OSIS:</h2>
-    <div class="foto-container">
-      <div class="kandidat" onclick="pilihWakil(1)">
-        <img src="wakil1.jpg" alt="Wakil 1" />
-        <p>Wakil 1</p>
-      </div>
-      <div class="kandidat" onclick="pilihWakil(2)">
-        <img src="wakil2.jpg" alt="Wakil 2" />
-        <p>Wakil 2</p>
-      </div>
-      <div class="kandidat" onclick="pilihWakil(3)">
-        <img src="wakil3.jpg" alt="Wakil 3" />
-        <p>Wakil 3</p>
-      </div>
+    <div class="kandidat" onclick="pilihKetua(2)">
+      <img src="ketua2.jpg" alt="Ketua 2" />
+      <p>Ketua 2</p>
     </div>
-
-    <button class="pilih" onclick="konfirmasi()">Yakin</button>
+    <div class="kandidat" onclick="pilihKetua(3)">
+      <img src="ketua3.jpg" alt="Ketua 3" />
+      <p>Ketua 3</p>
+    </div>
   </div>
 
-  <footer>
-    &copy; 2025 SMA Queen Al Falah | Pemilihan OSIS 2025
-  </footer>
+  <h2>Calon Wakil Ketua OSIS:</h2>
+  <div class="foto-container" id="wakil-container">
+    <div class="kandidat" onclick="pilihWakil(1)">
+      <img src="wakil1.jpg" alt="Wakil 1" />
+      <p>Wakil 1</p>
+    </div>
+    <div class="kandidat" onclick="pilihWakil(2)">
+      <img src="wakil2.jpg" alt="Wakil 2" />
+      <p>Wakil 2</p>
+    </div>
+    <div class="kandidat" onclick="pilihWakil(3)">
+      <img src="wakil3.jpg" alt="Wakil 3" />
+      <p>Wakil 3</p>
+    </div>
+  </div>
 
-  <script>
-    let ketuaTerpilih = null;
-    let wakilTerpilih = null;
+  <button class="button" onclick="konfirmasi()">Yakin</button>
+</div>
 
-    function pilihKetua(no) {
-      ketuaTerpilih = no;
-      alert(`Kamu memilih Ketua ${no}`);
-    }
+<footer>&copy; 2025 SMA Queen Al Falah | Pemilihan OSIS 2025</footer>
 
-    function pilihWakil(no) {
-      wakilTerpilih = no;
-      alert(`Kamu memilih Wakil ${no}`);
-    }
+<script>
+let ketuaTerpilih = null;
+let wakilTerpilih = null;
 
-    function konfirmasi() {
-      if (!ketuaTerpilih || !wakilTerpilih) {
-        alert("Silakan pilih Ketua dan Wakil terlebih dahulu!");
-        return;
-      }
+function pilihKetua(no) {
+  ketuaTerpilih = no;
+  document.querySelectorAll('#ketua-container .kandidat').forEach(k => k.classList.remove('selected'));
+  document.querySelector(`#ketua-container .kandidat:nth-child(${no})`)?.classList.add('selected');
+}
 
-      const yakin = confirm(
-        `Apakah kamu yakin dengan pilihanmu?\nKetua: ${ketuaTerpilih}\nWakil: ${wakilTerpilih}`
-      );
-      if (yakin) {
-        const user = JSON.parse(localStorage.getItem("currentUser"));
-        const namaPemilih = user ? user.nama : "anonim";
+function pilihWakil(no) {
+  wakilTerpilih = no;
+  document.querySelectorAll('#wakil-container .kandidat').forEach(k => k.classList.remove('selected'));
+  document.querySelector(`#wakil-container .kandidat:nth-child(${no})`)?.classList.add('selected');
+}
 
-        const dataBaru = {
-          nama: namaPemilih,
-          ketua: ketuaTerpilih,
-          wakil: wakilTerpilih,
-          waktu: new Date().toISOString()
-        };
+function konfirmasi() {
+  if (!ketuaTerpilih || !wakilTerpilih) {
+    alert("Silakan pilih Ketua dan Wakil terlebih dahulu!");
+    return;
+  }
 
-        // Ambil data lama
-        let semuaData = JSON.parse(localStorage.getItem("dataSuara")) || [];
+  const user = JSON.parse(localStorage.getItem("currentUser"));
+  if(!user) { alert("User tidak ditemukan!"); return; }
+  const namaPemilih = user.nama;
 
-        // Hapus data lama milik user ini jika sudah pernah voting
-        semuaData = semuaData.filter((d) => d.nama !== namaPemilih);
+  // Simpan data voting
+  let semuaData = JSON.parse(localStorage.getItem("dataSuara")) || [];
+  semuaData = semuaData.filter(d => d.nama !== namaPemilih); // hapus jika sebelumnya sudah ada
+  semuaData.push({
+    nama: namaPemilih,
+    ketua: ketuaTerpilih,
+    wakil: wakilTerpilih,
+    waktu: new Date().toISOString()
+  });
+  localStorage.setItem("dataSuara", JSON.stringify(semuaData));
 
-        // Simpan data baru
-        semuaData.push(dataBaru);
-        localStorage.setItem("dataSuara", JSON.stringify(semuaData));
+  // Update status voting di loginLogs
+  let logs = JSON.parse(localStorage.getItem("loginLogs")) || [];
+  logs = logs.map(l => {
+    if(l.nama === namaPemilih) l.sudahMemilih = true;
+    return l;
+  });
+  localStorage.setItem("loginLogs", JSON.stringify(logs));
 
-        alert("Terima kasih, suaramu sudah tersimpan!");
-        window.location.href = "page user.html";
-      }
-    }
-  </script>
+  alert("Terima kasih, suara Anda telah tersimpan!");
+  // redirect ke halaman user
+  window.location.href = "page user.html";
+}
+</script>
 </body>
 </html>

@@ -1,60 +1,273 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rekap Data Pemilih</title>
-<style>
-body {
-  font-family: 'Poppins', sans-serif;
-  background: linear-gradient(180deg, #ffffff, #ff0000);
-  color: #222;
-  text-align: center;
-  margin: 0;
-  padding: 20px;
-}
-table {
-  width: 90%;
-  margin: 20px auto;
-  border-collapse: collapse;
-}
-th, td {
-  border: 1px solid #aaa;
-  padding: 10px;
-}
-th {
-  background: #ffcccc;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voting Pilihanmu - Pilkasis 2025</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: white;
+      text-align: center;
+      background: linear-gradient(180deg, #ff0000 50%, #ffffff 50%);
+      background-size: 100% 200%;
+      animation: berkibar 6s infinite linear;
+    }
+
+    @keyframes berkibar {
+      0% { background-position: 0 0; }
+      50% { background-position: 0 100%; }
+      100% { background-position: 0 0; }
+    }
+
+    header {
+      padding: 40px 20px 10px;
+    }
+
+    header img {
+      width: 100px;
+      border-radius: 50%;
+      background: white;
+      padding: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    header h1 {
+      color: navy;
+      margin-top: 10px;
+      font-size: 2em;
+    }
+
+    header p {
+      color: black;
+      margin-bottom: 30px;
+      font-weight: 500;
+    }
+
+    .container {
+      background-color: rgba(255, 255, 255, 0.4);
+      padding: 25px;
+      border-radius: 20px;
+      max-width: 700px;
+      margin: 0 auto 50px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      color: black;
+      margin-bottom: 15px;
+    }
+
+    .foto-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .kandidat {
+      position: relative;
+      background-color: white;
+      color: #005bea;
+      border-radius: 15px;
+      padding: 10px;
+      width: 160px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .kandidat img {
+      width: 100%;
+      border-radius: 50%;
+      height: 150px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .kandidat::after {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      width: calc(100% + 10px);
+      height: calc(100% + 10px);
+      border: 3px solid #005bea;
+      border-radius: 50%;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+    }
+
+    .kandidat.selected::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .kandidat:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .pilih, .kembali {
+      background-color: white;
+      color: #005bea;
+      border: none;
+      border-radius: 20px;
+      padding: 12px 25px;
+      margin-top: 20px;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin-right: 10px;
+    }
+
+    .pilih:hover, .kembali:hover {
+      background-color: #005bea;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    footer {
+      background-color: rgba(255, 255, 255, 0.4);
+      padding: 15px 0;
+      font-size: 0.9em;
+      color: black;
+      font-weight: 500;
+    }
+  </style>
 </head>
 <body>
-<h1>📊 Rekap Data Pemilih</h1>
-<table id="rekapTable">
-  <thead>
-    <tr>
-      <th>No</th>
-      <th>Nama</th>
-      <th>Kelas</th>
-      <th>NIS</th>
-    </tr>
-  </thead>
-  <tbody></tbody>
-</table>
-<script>
-const tbody = document.querySelector("#rekapTable tbody");
-const data = JSON.parse(localStorage.getItem("rekapData")) || [];
-if (data.length === 0) {
-  tbody.innerHTML = "<tr><td colspan='4'>Tidak ada data</td></tr>";
-} else {
-  data.forEach((d, i) => {
-    tbody.innerHTML += `<tr>
-      <td>${i + 1}</td>
-      <td>${d.nama}</td>
-      <td>${d.kelas}</td>
-      <td>${d.nis}</td>
-    </tr>`;
-  });
-}
-</script>
+  <header>
+    <img src="logo-queen-alfalah.png" alt="Logo SMA Queen Al Falah" />
+    <h1>Voting Pilihanmu</h1>
+    <p id="pesan-header">Pilih Ketua dan Wakil Ketua OSIS SMA Queen Al Falah 2025</p>
+  </header>
+
+  <div class="container" id="voting-container">
+    <h2>Calon Ketua OSIS:</h2>
+    <div class="foto-container" id="ketua-container">
+      <div class="kandidat" onclick="pilihKetua(1)">
+        <img src="ketua1.jpg" alt="Ketua 1" />
+        <p>Ketua 1</p>
+      </div>
+      <div class="kandidat" onclick="pilihKetua(2)">
+        <img src="ketua2.jpg" alt="Ketua 2" />
+        <p>Ketua 2</p>
+      </div>
+      <div class="kandidat" onclick="pilihKetua(3)">
+        <img src="ketua3.jpg" alt="Ketua 3" />
+        <p>Ketua 3</p>
+      </div>
+    </div>
+
+    <h2>Calon Wakil Ketua OSIS:</h2>
+    <div class="foto-container" id="wakil-container">
+      <div class="kandidat" onclick="pilihWakil(1)">
+        <img src="wakil1.jpg" alt="Wakil 1" />
+        <p>Wakil 1</p>
+      </div>
+      <div class="kandidat" onclick="pilihWakil(2)">
+        <img src="wakil2.jpg" alt="Wakil 2" />
+        <p>Wakil 2</p>
+      </div>
+      <div class="kandidat" onclick="pilihWakil(3)">
+        <img src="wakil3.jpg" alt="Wakil 3" />
+        <p>Wakil 3</p>
+      </div>
+    </div>
+
+    <button class="pilih" onclick="konfirmasi()">Yakin</button>
+    <button class="kembali" onclick="window.history.back()">Kembali</button>
+  </div>
+
+  <footer>
+    &copy; 2025 SMA Queen Al Falah | Pemilihan OSIS 2025
+  </footer>
+
+  <script>
+    let ketuaTerpilih = null;
+    let wakilTerpilih = null;
+
+    const user = JSON.parse(localStorage.getItem("currentUser"));
+    const namaPemilih = user ? user.nama : "anonim";
+
+    let semuaData = JSON.parse(localStorage.getItem("dataSuara")) || [];
+    const dataUser = semuaData.find(d => d.nama === namaPemilih);
+
+    // Mapping nomor kandidat ke foto dan nama
+    const kandidatKetua = {
+      1: { nama: "Ketua 1", foto: "ketua1.jpg" },
+      2: { nama: "Ketua 2", foto: "ketua2.jpg" },
+      3: { nama: "Ketua 3", foto: "ketua3.jpg" }
+    };
+
+    const kandidatWakil = {
+      1: { nama: "Wakil 1", foto: "wakil1.jpg" },
+      2: { nama: "Wakil 2", foto: "wakil2.jpg" },
+      3: { nama: "Wakil 3", foto: "wakil3.jpg" }
+    };
+
+    if (dataUser) {
+      const container = document.getElementById("voting-container");
+      container.innerHTML = `
+        <h2>Anda sudah memilih:</h2>
+        <div class="foto-container">
+          <div class="kandidat selected">
+            <img src="${kandidatKetua[dataUser.ketua].foto}" alt="${kandidatKetua[dataUser.ketua].nama}" />
+            <p>${kandidatKetua[dataUser.ketua].nama}</p>
+          </div>
+          <div class="kandidat selected">
+            <img src="${kandidatWakil[dataUser.wakil].foto}" alt="${kandidatWakil[dataUser.wakil].nama}" />
+            <p>${kandidatWakil[dataUser.wakil].nama}</p>
+          </div>
+        </div>
+        <button class="kembali" onclick="window.history.back()">Kembali</button>
+      `;
+      document.getElementById("pesan-header").innerText = "Anda sudah memilih Ketua OSIS dan Wakil Ketua.";
+    }
+
+    function pilihKetua(no) {
+      ketuaTerpilih = no;
+      document.querySelectorAll('#ketua-container .kandidat').forEach(k => k.classList.remove('selected'));
+      document.querySelector(`#ketua-container .kandidat:nth-child(${no})`)?.classList.add('selected');
+    }
+
+    function pilihWakil(no) {
+      wakilTerpilih = no;
+      document.querySelectorAll('#wakil-container .kandidat').forEach(k => k.classList.remove('selected'));
+      document.querySelector(`#wakil-container .kandidat:nth-child(${no})`)?.classList.add('selected');
+    }
+
+    function konfirmasi() {
+      if (!ketuaTerpilih || !wakilTerpilih) {
+        alert("Silakan pilih Ketua dan Wakil terlebih dahulu!");
+        return;
+      }
+
+      const yakin = confirm(
+        `Apakah kamu yakin dengan pilihanmu?\nKetua: ${ketuaTerpilih}\nWakil: ${wakilTerpilih}`
+      );
+      if (yakin) {
+        const dataBaru = {
+          nama: namaPemilih,
+          ketua: ketuaTerpilih,
+          wakil: wakilTerpilih,
+          waktu: new Date().toISOString()
+        };
+
+        semuaData = semuaData.filter(d => d.nama !== namaPemilih);
+        semuaData.push(dataBaru);
+        localStorage.setItem("dataSuara", JSON.stringify(semuaData));
+
+        alert("Terima kasih, suaramu sudah tersimpan!");
+        window.location.href = "page user.html";
+      }
+    }
+  </script>
 </body>
 </html>
