@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pilkasis OSIS SMA Queen Al Falah 2025</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #ff0000 50%, #ffffff 50%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.3);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      text-align: center;
+      width: 360px;
+    }
+
+    .container img {
+      width: 100px;
+      height: 100px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      color: #000;
+      margin-bottom: 30px;
+      font-size: 1.3em;
+      line-height: 1.4em;
+    }
+
+    .btn {
+      display: block;
+      width: 80%;
+      margin: 10px auto;
+      background: #005bea;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 12px;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #003f91;
+      transform: scale(1.05);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      text-align: center;
+      width: 100%;
+      color: #333;
+      font-size: 0.9em;
+    }
+
+    /* Modal Popup */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: #fff;
+      color: #000;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-content input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1em;
+    }
+
+    .modal-content button {
+      padding: 8px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #005bea;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 5px;
+    }
+
+    .modal-content button:hover {
+      background: #003f91;
+    }
+
+    .error {
+      color: red;
+      font-size: 0.9em;
+      display: none;
+      margin-top: 5px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="logo-queen-alfalah.png" alt="Logo SMA Queen Al Falah">
+    <h1>PILKASIS OSIS<br>SMA QUEEN AL FALAH 2025</h1>
+
+    <button id="btnAdmin" class="btn">Masuk Sebagai Admin</button>
+    <button id="btnClient" class="btn" style="background:#00b050;">Masuk Sebagai Pemilih</button>
+  </div>
+
+  <!-- Modal Password Admin -->
+  <div id="modalAdmin" class="modal">
+    <div class="modal-content">
+      <h3>Masukkan Password Admin</h3>
+      <input type="password" id="adminPassword" placeholder="Password admin123" />
+      <div id="errorMsg" class="error">⚠️ Password salah!</div>
+      <div>
+        <button id="btnLoginAdmin">Masuk</button>
+        <button id="btnCancel">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 - PILKASIS SMA Queen Al Falah</footer>
+
+  <script>
+    const btnAdmin = document.getElementById("btnAdmin");
+    const btnClient = document.getElementById("btnClient");
+    const modal = document.getElementById("modalAdmin");
+    const btnCancel = document.getElementById("btnCancel");
+    const btnLoginAdmin = document.getElementById("btnLoginAdmin");
+    const adminPassword = document.getElementById("adminPassword");
+    const errorMsg = document.getElementById("errorMsg");
+
+    // Buka modal untuk admin
+    btnAdmin.onclick = () => {
+      modal.style.display = "flex";
+      adminPassword.value = "";
+      errorMsg.style.display = "none";
+      adminPassword.focus();
+    };
+
+    // Tutup modal
+    btnCancel.onclick = () => {
+      modal.style.display = "none";
+    };
+
+    // Cek password admin
+    btnLoginAdmin.onclick = () => {
+      const pass = adminPassword.value.trim();
+      const storedPass = localStorage.getItem("adminPass") || "admin123";
+      if (pass === storedPass) {
+        window.location.href = "admin.html";
+      } else {
+        errorMsg.style.display = "block";
+      }
+    };
+
+    // Tutup modal jika klik di luar kotak
+    window.onclick = (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    };
+
+    // Tombol client langsung masuk
+    btnClient.onclick = () => {
+      window.location.href = "client-login.html";
+    };
+  </script>
+</body>
+</html>
