@@ -3,114 +3,223 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Login Pemilih - Pilkasis 2025</title>
+  <title>Pilkasis OSIS SMA Queen Al Falah 2025</title>
   <style>
-    body { font-family: 'Poppins', sans-serif; background: linear-gradient(180deg, #ff0000 50%, #ffffff 50%); display:flex; justify-content:center; align-items:center; height:100vh; margin:0; }
-    .login-container { background: rgba(255,255,255,0.3); padding: 40px; border-radius:20px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); text-align:center; width:350px; }
-    h1 { color:#000; margin-bottom:20px; }
-    input { width:90%; padding:12px; margin:10px 0; border:none; border-radius:10px; font-size:1em; }
-    button { background:#005bea; color:white; border:none; border-radius:25px; padding:12px 30px; font-weight:bold; cursor:pointer; transition:.3s; }
-    button:hover { background:#003f91; transform:scale(1.03); }
-    .error { color:red; font-weight:bold; display:none; margin-top:10px; }
-    .buat-akun { margin-top:20px; font-size:.95em; }
-    .buat-akun button { background:#00b050; margin-top:8px; }
-    .buat-akun button:hover { background:#007a3d; }
-    .info { color: #222; font-size:0.9em; margin-top:8px; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #ff0000 50%, #ffffff 50%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.3);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      text-align: center;
+      width: 360px;
+    }
+
+    .container img {
+      width: 100px;
+      height: 100px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      color: #000;
+      margin-bottom: 30px;
+      font-size: 1.3em;
+      line-height: 1.4em;
+    }
+
+    .btn {
+      display: block;
+      width: 80%;
+      margin: 10px auto;
+      background: #005bea;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 12px;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #003f91;
+      transform: scale(1.05);
+    }
+
+    /* Tombol kembali */
+    .btn-back {
+      background: #808080;
+    }
+
+    .btn-back:hover {
+      background: #5a5a5a;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      text-align: center;
+      width: 100%;
+      color: #333;
+      font-size: 0.9em;
+    }
+
+    /* Modal Popup */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: #fff;
+      color: #000;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-content input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1em;
+    }
+
+    .modal-content button {
+      padding: 8px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #005bea;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 5px;
+    }
+
+    .modal-content button:hover {
+      background: #003f91;
+    }
+
+    .error {
+      color: red;
+      font-size: 0.9em;
+      display: none;
+      margin-top: 5px;
+    }
+
   </style>
 </head>
 <body>
-  <div class="login-container">
-    <h1>Login Pemilih</h1>
-    <form id="formLogin">
-      <input type="text" id="nama" placeholder="Nama" required><br>
-      <input type="password" id="password" placeholder="Password" required><br>
-      <button type="submit">Log In</button>
-      <div id="pesanError" class="error">⚠️ Anda tidak bisa login. Nama atau password salah, atau belum mendapat izin.</div>
-    </form>
+  <div class="container">
+    <img src="logo-queen-alfalah.png" alt="Logo SMA Queen Al Falah">
+    <h1>PILKASIS OSIS<br>SMA QUEEN AL FALAH 2025</h1>
 
-    <div class="buat-akun">
-      <p>Apakah Anda belum punya akun?</p>
-      <button id="btnBuatAkun">Buat Akun</button>
-      <p class="info">Catatan: akun baru harus disetujui oleh admin sebelum dapat masuk.</p>
+    <button id="btnAdmin" class="btn">Masuk Sebagai Admin</button>
+    <button id="btnClient" class="btn" style="background:#00b050;">Masuk Sebagai Pemilih</button>
+    <button id="btnBack" class="btn btn-back">⬅️ Kembali ke Beranda</button>
+  </div>
+
+  <!-- Modal Password Admin -->
+  <div id="modalAdmin" class="modal">
+    <div class="modal-content">
+      <h3>Masukkan Password Admin</h3>
+      <input type="password" id="adminPassword" placeholder="Password admin123" />
+      <div id="errorMsg" class="error">⚠️ Password salah!</div>
+      <div>
+        <button id="btnLoginAdmin">Masuk</button>
+        <button id="btnCancel">Batal</button>
+      </div>
+      <hr style="margin:15px 0;">
+      <!-- Tombol ini tersembunyi di awal -->
+      <button id="btnBackModal" class="btn btn-back" style="width:100%;padding:10px;display:none;">⬅️ Kembali ke Beranda</button>
     </div>
   </div>
 
+  <footer>© 2025 - PILKASIS SMA Queen Al Falah</footer>
+
   <script>
-    // --- Inisialisasi data contoh bila belum ada ---
-    if (!localStorage.getItem('akunPilkas')) {
-      const akunContoh = [
-        { nama: "userdemo", password: "12345", approved: true }, // contoh ter-approve
-        { nama: "userbaru", password: "11111", approved: false } // contoh belum di-approve
-      ];
-      localStorage.setItem('akunPilkas', JSON.stringify(akunContoh));
-    }
-    if (!localStorage.getItem('loginLogs')) {
-      localStorage.setItem('loginLogs', JSON.stringify([]));
-    }
+    const btnAdmin = document.getElementById("btnAdmin");
+    const btnClient = document.getElementById("btnClient");
+    const btnBack = document.getElementById("btnBack");
+    const btnBackModal = document.getElementById("btnBackModal");
+    const modal = document.getElementById("modalAdmin");
+    const btnCancel = document.getElementById("btnCancel");
+    const btnLoginAdmin = document.getElementById("btnLoginAdmin");
+    const adminPassword = document.getElementById("adminPassword");
+    const errorMsg = document.getElementById("errorMsg");
 
-    const formLogin = document.getElementById("formLogin");
-    const pesanError = document.getElementById("pesanError");
-    const btnBuatAkun = document.getElementById("btnBuatAkun");
+    // Buka modal untuk admin
+    btnAdmin.onclick = () => {
+      modal.style.display = "flex";
+      adminPassword.value = "";
+      errorMsg.style.display = "none";
+      btnBackModal.style.display = "none"; // pastikan disembunyikan setiap buka modal
+      adminPassword.focus();
+    };
 
-    function tambahLog(nama, sukses, pesan) {
-      const logs = JSON.parse(localStorage.getItem('loginLogs')) || [];
-      logs.unshift({
-        waktu: new Date().toISOString(),
-        nama,
-        sukses,
-        pesan
-      });
-      // simpan hanya 200 entri terakhir untuk mencegah localStorage membengkak
-      localStorage.setItem('loginLogs', JSON.stringify(logs.slice(0,200)));
-    }
+    // Tutup modal
+    btnCancel.onclick = () => {
+      modal.style.display = "none";
+    };
 
-    formLogin.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nama = document.getElementById("nama").value.trim();
-      const password = document.getElementById("password").value.trim();
-
-      let daftarAkun = JSON.parse(localStorage.getItem("akunPilkas")) || [];
-
-      const cocok = daftarAkun.find(akun => akun.nama === nama && akun.password === password);
-
-      if (cocok) {
-        if (cocok.approved) {
-          pesanError.style.display = "none";
-          // tandai sebagai current user (sesi sederhana)
-          localStorage.setItem('currentUser', JSON.stringify({ nama, loginAt: new Date().toISOString() }));
-          tambahLog(nama, true, "Login berhasil");
-          alert("Login berhasil! Selamat datang " + nama);
-          // Arahkan ke halaman user (bisa diganti sesuai proyekmu)
-          window.location.href = "page user.html";
-        } else {
-          pesanError.style.display = "block";
-          pesanError.textContent = "⚠️ Akun belum disetujui oleh admin. Silakan tunggu persetujuan.";
-          tambahLog(nama, false, "Akun belum approved");
-        }
+    // Cek password admin
+    btnLoginAdmin.onclick = () => {
+      const pass = adminPassword.value.trim();
+      const storedPass = localStorage.getItem("adminPass") || "admin123";
+      if (pass === storedPass) {
+        window.location.href = "admin.html";
       } else {
-        pesanError.style.display = "block";
-        pesanError.textContent = "⚠️ Nama atau password salah.";
-        tambahLog(nama, false, "Nama/password salah");
+        errorMsg.style.display = "block";
+        btnBackModal.style.display = "block"; // tampilkan tombol kembali setelah salah
       }
-    });
+    };
 
-    btnBuatAkun.addEventListener("click", () => {
-      // Buat alur pembuatan akun sederhana (modal prompt). Kamu bisa arahkan ke formulir terpisah jika mau.
-      const nama = prompt("Masukkan nama akun baru (unik):");
-      if (!nama) return alert("Batal membuat akun.");
-      const password = prompt("Masukkan password:");
-      if (!password) return alert("Batal membuat akun.");
-
-      let daftarAkun = JSON.parse(localStorage.getItem("akunPilkas")) || [];
-      if (daftarAkun.find(a => a.nama === nama)) {
-        return alert("Nama sudah digunakan. Pilih nama lain.");
+    // Tutup modal jika klik di luar kotak
+    window.onclick = (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
       }
+    };
 
-      daftarAkun.push({ nama, password, approved: false });
-      localStorage.setItem("akunPilkas", JSON.stringify(daftarAkun));
-      alert("Akun dibuat. Mohon tunggu persetujuan admin sebelum login.");
-      tambahLog(nama, false, "Akun dibuat (menunggu approval)");
-    });
+    // Tombol client langsung masuk
+    btnClient.onclick = () => {
+      window.location.href = "client-login.html";
+    };
+
+    // Tombol kembali ke beranda (utama dan modal)
+    btnBack.onclick = () => {
+      window.location.href = "index.html";
+    };
+    btnBackModal.onclick = () => {
+      window.location.href = "index.html";
+    };
   </script>
 </body>
 </html>
